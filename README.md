@@ -191,18 +191,6 @@ docker compose up -d
 *   **Docker group GID:** Set via `HOST_DOCKER_GID` in `.env` to match your host's docker group, enabling access to the mounted Docker socket.
 *   **Timezone:** Controlled via the `TZ` environment variable (default `Asia/Bangkok` in compose, configure in `.env`).
 
-## 🗄️ MongoDB Add-on
-
-A standalone MongoDB service configuration is available in [`mongodb/docker-compose.yml`](./mongodb/docker-compose.yml). It uses an external volume `mongodb_data` and exposes MongoDB on port `27017`.
-
-```bash
-# Create the external volume first
-docker volume create mongodb_data
-
-# Start MongoDB
-docker compose -f mongodb/docker-compose.yml up -d
-```
-
 ## 📁 Project Structure
 
 ```
@@ -218,8 +206,6 @@ docker-dev-box/
 │   └── conf.d/
 │       └── sshd.conf           # SSH daemon config (port 2222)
 ├── docs/                       # Comprehensive documentation
-├── mongodb/
-│   └── docker-compose.yml      # MongoDB companion service
 ├── scripts/
 │   ├── build-multiarch.sh      # Multi-architecture Docker image builder
 │   └── transfer-to-remote.sh   # Transfer project files to a remote system
